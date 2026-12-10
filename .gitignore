@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+skills/remote-batch/ledger.jsonl
+secrets/

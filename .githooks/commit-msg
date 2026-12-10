@@ -1,0 +1,7 @@
+#!/bin/sh
+# Every commit must explain why the change was made.
+grep -qE '^Merge |^Revert ' "$1" && exit 0
+if ! grep -qE '^Why: *[^ ]' "$1"; then
+  echo "commit-msg: add a 'Why: <rationale>' line to the commit message." >&2
+  exit 1
+fi
