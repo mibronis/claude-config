@@ -23,7 +23,7 @@ For BigQuery analysis of exchange data (deals, DSP/publisher spend and bids, bid
 - No emojis.
 
 ## PR naming
-Every PR title: short description of the change, suffixed with the ticket in brackets, e.g. `Add ox_net_rev to deal_bidding_detail_daily [EO-1234]`.
+Every PR title: prefixed with the ticket in brackets, then a short description of the change, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`.
 
 ## Global config repo
 `~/.claude/CLAUDE.md` and `~/.claude/skills/` are symlinks into the git repo `~/proj/claude-config`. After changing any file there (by any tool, Bash included), commit only those files in that repo with a short subject and a `Why: <rationale>` line, then push. Personal values (email, doc ids) go in its untracked `secrets/`, with a placeholder copy in `secrets.example/`.
