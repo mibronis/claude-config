@@ -22,5 +22,8 @@ For BigQuery analysis of exchange data (deals, DSP/publisher spend and bids, bid
 - Use headers only for answers longer than ~20 lines.
 - No emojis.
 
+## PR naming
+Every PR title: short description of the change, suffixed with the ticket in brackets, e.g. `Add ox_net_rev to deal_bidding_detail_daily [EO-1234]`.
+
 ## Global config repo
 `~/.claude/CLAUDE.md` and `~/.claude/skills/` are symlinks into the git repo `~/proj/claude-config`. After changing any file there (by any tool, Bash included), commit only those files in that repo with a short subject and a `Why: <rationale>` line, then push. Personal values (email, doc ids) go in its untracked `secrets/`, with a placeholder copy in `secrets.example/`.
