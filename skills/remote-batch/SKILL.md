@@ -1,6 +1,8 @@
 ---
 name: remote-batch
 description: Run heavy/long jobs (model training, tuning sweeps, big experiments) remotely on GCP Batch instead of the local PC, with enforced cost-attribution labels, guardrails (machine allow-list, duration caps, Spot) and a poll/collect loop; also a dedicated-VM mode (scripts/vm.py) for interactive/long experiments in their own spawned Claude session, deleted afterwards. Use whenever a task is too CPU/RAM-heavy for the laptop, needs to run several things in parallel, or the user says "run it remotely", "on GCP", "on batch", "offload".
+context: fork
+agent: haiku-runner
 ---
 
 # remote-batch

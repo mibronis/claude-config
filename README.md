@@ -1,6 +1,6 @@
 # claude-config
 
-Global Claude Code config: `CLAUDE.md` and `skills/`, symlinked into `~/.claude`.
+Global Claude Code config: `CLAUDE.md`, `skills/` and `agents/`, symlinked into `~/.claude`.
 
 ## Setup on a new machine
 
@@ -8,6 +8,7 @@ Global Claude Code config: `CLAUDE.md` and `skills/`, symlinked into `~/.claude`
 git clone https://github.com/mibronis/claude-config ~/proj/claude-config
 ln -s ~/proj/claude-config/CLAUDE.md ~/.claude/CLAUDE.md
 ln -s ~/proj/claude-config/skills ~/.claude/skills
+ln -s ~/proj/claude-config/agents ~/.claude/agents
 git -C ~/proj/claude-config config core.hooksPath .githooks
 cp -R ~/proj/claude-config/secrets.example ~/proj/claude-config/secrets   # then fill in real values
 ```

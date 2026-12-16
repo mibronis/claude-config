@@ -1,6 +1,9 @@
 ---
 name: todo
 description: Use when I ask to create a Jira task or subtask, add a todo, urgent item or idea, say a task or ticket is done, block or activate an item, show or review my todos, sync todos from Jira, or log the week (/todo). Runs add and done end to end across Jira, my todo list and the weekly DONE log.
+context: fork
+agent: haiku-runner
+background: false
 ---
 
 # todo
