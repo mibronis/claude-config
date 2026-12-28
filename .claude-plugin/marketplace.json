@@ -1,0 +1,5 @@
+{
+  "name": "mibronis",
+  "owner": { "name": "mibronis" },
+  "plugins": [{ "name": "my-skills", "source": "./", "description": "Personal skills and agents" }]
+}
