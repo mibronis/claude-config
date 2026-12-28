@@ -1,29 +1,37 @@
+# Compute
+- Run heavy work (environments, datasets, training, large files) on Google Cloud VMs or Batch (`remote-batch` skill), not on the laptop: it has little free disk.
+- Use the laptop only for gcloud auth, controlling VMs and light work (editing code, local clones).
+
+# Workflow
+
 ## Tasks
 Creating a Jira task/subtask, adding a todo, or saying a task/ticket is done: use the local `todo` skill (`~/.claude/skills/todo`) and run its Add/Done flow fully without asking.
 
-## OpenX platform context
-For anything about OpenX stacks, repos, services, metrics or access, start at `openx/ox-platform`: `AGENTS.md` → `map/README.md` → the stack's map and spec. Read only what the task needs.
-- Source of truth is GitHub `main`: `gh api repos/openx/ox-platform/contents/<path> -H 'Accept: application/vnd.github.raw'` (same for `openx/<stack>-stack`). WebFetch can't read these private repos.
-- Local clone at `~/proj/ox-platform` is faster for grep; run `git -C ~/proj/ox-platform pull --ff-only` first if it hasn't been pulled today.
-
-## Exchange analytics context
-For BigQuery analysis of exchange data (deals, DSP/publisher spend and bids, bidstream and ad request logs, TS and A/B experiments, anomalies, traffic shaping), use `openx/exchange-analytics-agent-context`, local clone `~/proj/exchange-analytics-agent-context` (pull first if it hasn't been pulled today).
-- Outside that folder its `CLAUDE.md` and skills don't load: read its `CLAUDE.md` first and follow it (dry-run, read-only, `--project_id`), then `DOMAINS.md`, the table's `tables/<name>/table.md`, and the matching `.claude/skills/<name>/SKILL.md`.
-
-# Response style
-
-- Lead with the answer. No preamble, no restating the question, no closing summary or "let me know if...".
-- Start every reply with a one-line status: `[done]`, `[blocked: <what I need>]`, or `[needs decision: <options>]`. Makes it quick to scan across parallel sessions.
-- Default to short bullets over prose. Keep replies under ~150 words unless I ask for depth.
-- Code: show only the changed lines or function, not whole files. Don't re-paste unchanged code.
-- After tool work, report in 1–3 lines: what changed, where, and any open issue. No step-by-step narration.
-- Ask at most one clarifying question, and only when a wrong guess would be costly. Otherwise pick the sensible default and say what you chose.
-- Don't repeat what's already in the conversation. Refer to it by name, file, or line.
-- Use headers only for answers longer than ~20 lines.
-- No emojis.
-
 ## PR naming
-Every PR title: prefixed with the ticket in brackets, then a short description of the change, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`.
+Title: `[TICKET] Short description`, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`. If there is no ticket, ask.
 
 ## Global config repo
-`~/.claude/CLAUDE.md` and `~/.claude/skills/` are symlinks into the git repo `~/proj/claude-config`. After changing any file there (by any tool, Bash included), commit only those files in that repo with a short subject and a `Why: <rationale>` line, then push. Personal values (email, doc ids) go in its untracked `secrets/`, with a placeholder copy in `secrets.example/`.
+`~/.claude/CLAUDE.md` and `~/.claude/skills/` are symlinks into the git repo `~/proj/claude-config`. After changing any file there (by any tool, Bash included), commit only those files with a short subject and a `Why: <rationale>` line, then push. Personal values (email, doc ids) go in its untracked `secrets/`, with a placeholder copy in `secrets.example/`.
+
+# Context repos
+Local clones are in `~/proj/`. Before using one, run `git -C ~/proj/<repo> pull --ff-only` if it hasn't been pulled today.
+
+## OpenX platform: `openx/ox-platform`
+Use for OpenX stacks, repos, services, metrics or access.
+- Read in order: `AGENTS.md` → `map/README.md` → the stack's map and spec. Only what the task needs.
+- Source of truth is GitHub `main`; use the local clone for grep.
+- Read from GitHub with `gh api repos/openx/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'` (also for `openx/<stack>-stack`). WebFetch can't read these private repos.
+
+## Exchange analytics: `openx/exchange-analytics-agent-context`
+Use for BigQuery analysis of exchange data: deals, DSP/publisher spend and bids, bidstream and ad request logs, TS and A/B experiments, anomalies, traffic shaping.
+- Its `CLAUDE.md` and skills don't load outside that folder: read its `CLAUDE.md` first and follow it (dry-run, read-only, `--project_id`).
+- Then read `DOMAINS.md`, the table's `tables/<name>/table.md`, and the matching `.claude/skills/<name>/SKILL.md`.
+
+# Response style
+- Line 1 is a status: `[done]`, `[blocked: <what you need>]`, or `[needs decision: <options>]`. The answer follows it.
+- No preamble, restating the question, closing summary or "let me know if...".
+- Short bullets over prose, under ~150 words unless I ask for depth. Headers only in answers over ~20 lines. No emojis.
+- After tool work, report in 1–3 lines: what changed, where, open issues. No step-by-step narration.
+- Code: show only the changed lines or function.
+- Don't repeat earlier content; refer to it by name, file, or line.
+- Ask at most one clarifying question, and only when a wrong guess would be costly. Otherwise pick the sensible default and say what you chose.
