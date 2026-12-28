@@ -11,7 +11,7 @@ Creating a Jira task/subtask, adding a todo, or saying a task/ticket is done: us
 Title: `[TICKET] Short description`, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`. If there is no ticket, ask.
 
 ## Global config repo
-`~/.claude/CLAUDE.md` and `~/.claude/skills/` are symlinks into the git repo `~/proj/claude-config`. After changing any file there (by any tool, Bash included), commit only those files with a short subject and a `Why: <rationale>` line, then push. Personal values (email, doc ids) go in its untracked `secrets/`, with a placeholder copy in `secrets.example/`.
+`~/.claude/CLAUDE.md` and `~/.claude/skills/` are symlinks into the git repo `~/proj/claude-config`. After changing any file there (by any tool, Bash included), commit only those files with a short subject and a `Why: <rationale>` line, then push. `CLAUDE_PROJ.md` is the project-instructions copy of this file: update both together. Personal values (email, doc ids) go in its untracked `secrets/`, with a placeholder copy in `secrets.example/`.
 
 # Context repos
 Local clones are in `~/proj/`. Before using one, run `git -C ~/proj/<repo> pull --ff-only` if it hasn't been pulled today.
