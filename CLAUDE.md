@@ -10,6 +10,11 @@ Creating a Jira task/subtask, adding a todo, or saying a task/ticket is done: us
 ## PR naming
 Title: `[TICKET] Short description`, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`. If there is no ticket, ask.
 
+## Git commits
+Before the first commit in every repo and on every VM, run `git config user.name "Michal Bronis"` and `git config user.email "michal.bronis@openx.com"`, and check with `git log -1 --format='%an <%ae> | %cn <%ce>'` before every push.
+Push and open PRs only through my connected GitHub account. If that is not possible, stop and tell me.
+
+
 ## Global config repo
 `~/.claude/CLAUDE.md` and `~/.claude/skills/` are symlinks into the git repo `~/proj/claude-config`. After changing any file there (by any tool, Bash included), commit only those files with a short subject and a `Why: <rationale>` line, then push. `CLAUDE_PROJ.md` is the project-instructions copy of this file: update both together. Personal values (email, doc ids) go in its untracked `secrets/`, with a placeholder copy in `secrets.example/`.
 
