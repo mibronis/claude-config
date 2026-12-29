@@ -10,6 +10,9 @@ Creating a Jira task/subtask, adding a todo, or saying a task/ticket is done: us
 ## PR naming
 Title: `[TICKET] Short description`, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`. If there is no ticket, ask.
 
+## Branch naming
+Start new branch names with the ticket, then short info on what branch does, eg: `eo1234_per_region_ms_learning_data`.
+
 ## Git commits
 Before the first commit in every repo and on every VM, run `git config user.name "Michal Bronis"` and `git config user.email "michal.bronis@openx.com"`, and check with `git log -1 --format='%an <%ae> | %cn <%ce>'` before every push.
 Push and open PRs only through my connected GitHub account. If that is not possible, stop and tell me.
