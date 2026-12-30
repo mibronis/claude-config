@@ -22,6 +22,7 @@ Creating a Jira task/subtask, adding a todo, or saying a task/ticket is done: us
 Title: `[TICKET] Short description`, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`. If there is no ticket, ask.
 
 ## PR review comments
+When a new review comment comes in, implement it right away without committing, then tell me it's ready for review. Commit, push and reply to the reviewer only after my OK.
 Reply in each review thread with how it was solved, but don't resolve it: resolving is up to the person who posted the comment.
 
 ## Branch naming
