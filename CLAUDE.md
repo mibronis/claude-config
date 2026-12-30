@@ -10,6 +10,9 @@ Creating a Jira task/subtask, adding a todo, or saying a task/ticket is done: us
 ## PR naming
 Title: `[TICKET] Short description`, e.g. `[EO-1234] Add ox_net_rev to deal_bidding_detail_daily`. If there is no ticket, ask.
 
+## PR review comments
+Reply in each review thread with how it was solved, but don't resolve it: resolving is up to the person who posted the comment.
+
 ## Branch naming
 Start new branch names with the ticket, then short info on what branch does, eg: `eo1234_per_region_ms_learning_data`.
 
