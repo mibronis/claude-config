@@ -28,6 +28,9 @@ Push and open PRs only through my connected GitHub account. If that is not possi
 # Context repos
 Local clones are in `~/proj/`. Before using one, run `git -C ~/proj/<repo> pull --ff-only` if it hasn't been pulled today.
 
+## Broker: `openx/delivery-broker-server`
+When working on the broker repo, follow its `AGENTS.md` rules.
+
 ## OpenX platform: `openx/ox-platform`
 Use for OpenX stacks, repos, services, metrics or access.
 - Read in order: `AGENTS.md` → `map/README.md` → the stack's map and spec. Only what the task needs.
